@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <div class="header">
+      <div class="logo">🎵 Music Player</div>
+      <button class="theme-toggle" id="themeToggle">
+        <span id="theme-icon">🌙</span> Dark Mode
+      </button>
+    </div>
+
+    <div class="main-content">
+      <div class="player-section">
+        <div class="upload-section">
+          <input type="file" id="fileInput" multiple accept="audio/*" style="display: none;">
+          <button class="upload-btn" id="uploadBtn">
+            📁 Upload Music
+          </button>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search songs, artists..." id="searchInput">
+        </div>
+
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="rock">Rock</button>
+          <button class="filter-btn" data-filter="pop">Pop</button>
+          <button class="filter-btn" data-filter="jazz">Jazz</button>
+          <button class="filter-btn" data-filter="electronic">Electronic</button>
+        </div>
+
+        <div class="now-playing">
+          <div class="track-art" id="trackArt">🎵</div>
+          <div class="track-info">
+            <h2 id="currentTitle">Select a song</h2>
+            <p id="currentArtist">No artist</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="control-btn" id="prevBtn">⏮️</button>
+          <button class="control-btn" id="rewindBtn">⏪</button>
+          <button class="control-btn play-btn" id="playBtn">▶️</button>
+          <button class="control-btn" id="ffBtn">⏩</button>
+          <button class="control-btn" id="nextBtn">⏭️</button>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-info">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+          </div>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="volume-container">
+          <span>🔊</span>
+          <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+          <span id="volumeValue">50%</span>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="playlist-section">
+          <h3>
+            Playlist
+            <button class="clear-playlist" id="clearBtn">Clear All</button>
+          </h3>
+          <div class="track-list" id="trackList">
+            <div class="empty-state">
+              <div class="empty-state-icon">🎵</div>
+              <p>Your playlist is empty</p>
+              <p>Upload some music to get started!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
